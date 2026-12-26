@@ -1,6 +1,5 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OmniAR</title>
-<script>self.ModelViewerElement={meshoptDecoderLocation:"https://cdn.jsdelivr.net/npm/meshoptimizer@0.20.0/meshopt_decoder.js"}</script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 <style>body{margin:0;font-family:system-ui;text-align:center}model-viewer{width:100%;height:65vh}button{margin:5px;padding:12px 18px;font-size:16px}</style>
 <model-viewer id="mv" ar ar-modes="quick-look scene-viewer webxr" ar-scale="fixed" camera-controls></model-viewer>
@@ -14,4 +13,8 @@ mv.scale=k+" "+k+" "+k;mv.updateFraming();
 info.textContent=cur[0]+" | "+[d.x,d.z,d.y].map(v=>(v*k*100).toFixed(1)).join(" x ")+" cm";});
 items.forEach(it=>{const b=document.createElement("button");b.textContent=it[0];b.onclick=()=>show(it);document.getElementById("menu").appendChild(b);});
 customElements.whenDefined("model-viewer").then(()=>show(items[0]));
+</script>
+<script>
+mv.addEventListener("progress",e=>{const p=e.detail.totalProgress;if(p<1)info.textContent="Loading "+Math.round(p*100)+"%";});
+mv.addEventListener("error",e=>{info.textContent="Error: "+((e.detail.sourceError&&e.detail.sourceError.message)||e.detail.type);});
 </script>
